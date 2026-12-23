@@ -1,4 +1,4 @@
-import { BookHeart, CalendarDays, ClipboardCheck, Coins, CookingPot, Dices, HeartPulse, Images, type LucideIcon } from "lucide-react";
+import { BookHeart, CalendarDays, ClipboardCheck, Coins, CookingPot, Dices, HeartPulse, Images, type LucideIcon, Telescope } from "lucide-react";
 
 // The sections of the ship, in nav order.
 export const sections = [
@@ -9,6 +9,8 @@ export const sections = [
   { slug: "voyage", name: "Voyage", blurb: "Each person's life journal, from before they were born and every year since.", personal: true },
   { slug: "ledger", name: "Ledger", blurb: "Accounts, bills and savings goals.", ownersOnly: true },
   { slug: "portraits", name: "Portraits", blurb: "Family photo albums." },
+  // Eight tabs is all a phone's bar has room for, so this one opens from the home page there.
+  { slug: "spyglass", name: "Spyglass", blurb: "Movies and shows we've watched, ranked head to head.", noTab: true },
 ] as const;
 
 export type Section = (typeof sections)[number];
@@ -26,5 +28,6 @@ export const sectionIcons: Record<string, LucideIcon> = {
   voyage: BookHeart,
   ledger: Coins,
   portraits: Images,
+  spyglass: Telescope,
   games: Dices,
 };

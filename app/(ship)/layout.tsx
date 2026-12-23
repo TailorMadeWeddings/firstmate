@@ -19,11 +19,11 @@ import { Slideshow } from "./portraits/slideshow";
 export default function ShipLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-28 shrink-0 flex-col items-center gap-10 border-r bg-background py-8 md:flex">
+      <aside className="sticky top-0 hidden h-screen w-28 shrink-0 flex-col items-center gap-6 overflow-y-auto border-r bg-background py-6 md:flex">
         <Link
           href="/"
           aria-label="First Mate home"
-          className="flex size-12 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+          className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-lg shadow-primary/20"
         >
           <Anchor className="size-6" strokeWidth={2.5} />
         </Link>
@@ -66,7 +66,9 @@ export default function ShipLayout({ children }: { children: React.ReactNode }) 
 async function Nav({ layout }: { layout: "sidebar" | "tabs" }) {
   const member = await currentMember();
   const items: NavItem[] = [
-    ...visibleSections({ ledger: await canSeeLedger(member), constitution: await canSeeConstitution(member) }).map((s) => ({ slug: s.slug, name: s.name, href: `/${s.slug}` })),
+    ...visibleSections({ ledger: await canSeeLedger(member), constitution: await canSeeConstitution(member) })
+      .filter((s) => layout === "sidebar" || !("noTab" in s))
+      .map((s) => ({ slug: s.slug, name: s.name, href: `/${s.slug}` })),
     { slug: "games", name: "Games", href: "/games" },
   ];
   return <ShipNav items={items} layout={layout} />;

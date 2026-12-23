@@ -17,7 +17,7 @@ export function ShipNav({ items, layout }: { items: NavItem[]; layout: "sidebar"
   return (
     <nav
       aria-label="Sections"
-      className={sidebar ? "flex flex-col gap-6" : "grid w-full"}
+      className={sidebar ? "flex flex-col gap-2" : "grid w-full"}
       style={sidebar ? undefined : { gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     >
       {items.map((item) => {
