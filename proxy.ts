@@ -13,11 +13,11 @@ export const config = {
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
      * - images - .svg, .png, .jpg, .jpeg, .gif, .webp
-     * - api/health, api/mcp, api/calendar (the iPhone Shortcut, Claude and calendar apps sign in with a key, not a session)
+     * - api/health, api/mcp, api/calendar, api/plex (the iPhone Shortcut, Claude, calendar apps and the Plex Mac sign in with a key, not a session)
      * - api/prices (Vercel Cron, with CRON_SECRET)
      * - .well-known, oauth/register, oauth/token (how apps find and finish signing in)
      * Feel free to modify this pattern to include more paths.
      */
-    "/((?!_next/static|_next/image|favicon.ico|api/health|api/mcp|api/calendar|api/prices|\\.well-known|oauth/register|oauth/token|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|api/health|api/mcp|api/calendar|api/plex|api/prices|\\.well-known|oauth/register|oauth/token|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };
